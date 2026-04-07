@@ -1,0 +1,76 @@
+1C) Simulate OSPF Routing (MULTIPLE AREA)
+
+                 
+        R2 -- --- - R3 
+        |           |
+S1/0    |           |
+       R1           R4  
+
+
+R1
+conf t
+interface serial1/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 1
+end
+
+
+R2 (ABR: Area 1 ↔ Area 0)
+conf t
+interface serial1/0
+ip address 192.168.1.2 255.255.255.0
+no shutdown
+exit
+
+interface serial1/1
+ip address 192.168.2.2 255.255.255.0
+no shutdown
+exit
+
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 1
+network 192.168.2.0 0.0.0.255 area 0
+end
+
+
+
+R3 (ABR: Area 0 ↔ Area 2)
+conf t
+interface serial1/1
+ip address 192.168.2.3 255.255.255.0
+no shutdown
+exit
+
+interface serial1/2
+ip address 192.168.3.3 255.255.255.0
+no shutdown
+exit
+
+router ospf 1
+network 192.168.2.0 0.0.0.255 area 0
+network 192.168.3.0 0.0.0.255 area 2
+end
+
+
+
+R4
+conf t
+interface serial1/2
+ip address 192.168.3.4 255.255.255.0
+no shutdown
+exit
+
+router ospf 1
+network 192.168.3.0 0.0.0.255 area 2
+end
+
+
+FROM R1 
+ping 192.168.3.4
+
+FROM R4
+ping 192.168.1.1

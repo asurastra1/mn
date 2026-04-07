@@ -1,0 +1,64 @@
+PR 1B) Simulate OSPF Routing (SINGLE AREA)
+
+        R3
+      /    \
+    R1      R2
+
+
+R1
+enable
+conf t
+hostname r1
+
+interface s1/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 0
+exit
+end
+
+
+R2
+enable
+conf t
+hostname r2
+
+interface s1/1
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+router ospf 1
+network 192.168.2.0 0.0.0.255 area 0
+exit
+end
+
+
+R3
+enable
+conf t
+hostname r3
+
+interface s1/0
+ip address 192.168.1.2 255.255.255.0
+no shutdown
+exit
+
+interface s1/1
+ip address 192.168.2.2 255.255.255.0
+no shutdown
+exit
+
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 0
+network 192.168.2.0 0.0.0.255 area 0
+exit
+end
+
+
+TO VERIFY: show ip ospf neighbor
+
+FROM R1: ping 192.168.2.1

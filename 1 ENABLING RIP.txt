@@ -1,0 +1,51 @@
+Enabling RIP
+
+PC1 --Ethernet-- R1 --Serial-- R2 --Ethernet-- PC2
+        F0/0                          F0/1
+
+
+R1
+conf t
+hostname R1
+interface fastethernet0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+interface serial0/0
+ip address 10.0.0.1 255.255.255.252
+clock rate 64000
+no shutdown
+exit
+router rip
+version 2
+network 192.168.1.0
+network 10.0.0.0
+no auto-summary
+end
+
+
+R2
+conf t
+hostname R2
+interface fastethernet0/1
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+interface serial0/0
+ip address 10.0.0.2 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+network 192.168.2.0
+network 10.0.0.0
+no auto-summary
+end
+
+
+PC 1: ip 192.168.1.2 255.255.255.0 192.168.1.1
+PC 2: ip 192.168.2.2 255.255.255.0 192.168.2.1
+
+show ip interface brief
+
+FROM PC 1: ping 192.168.2.2

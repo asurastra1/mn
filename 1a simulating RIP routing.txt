@@ -1,0 +1,72 @@
+PR No  1A) Simulate RIP Routing
+
+START FROM S1/0
+
+        R2
+      /    \
+    R1      R3
+
+
+R1 
+enable
+conf t
+hostname r1
+
+interface s1/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+router rip
+version 2
+network 192.168.1.0
+no auto-summary
+exit
+end
+
+
+R2
+enable
+conf t
+hostname r2
+
+interface s1/0
+ip address 192.168.1.2 255.255.255.0
+no shutdown
+exit
+
+interface s1/1
+ip address 192.168.5.2 255.255.255.0
+no shutdown
+exit
+
+router rip
+version 2
+network 192.168.1.0
+network 192.168.5.0
+no auto-summary
+exit
+end
+
+
+R3
+enable
+conf t
+hostname r3
+
+interface s1/1
+ip address 192.168.5.3 255.255.255.0
+no shutdown
+exit
+
+router rip
+version 2
+network 192.168.5.0
+no auto-summary
+exit
+end
+
+
+Ping from R1 to R3: ping 192.168.5.3 
+Ping from R3 to R1: ping 192.168.1.1 
+

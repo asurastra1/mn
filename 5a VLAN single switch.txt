@@ -1,0 +1,59 @@
+PR No. 5 - A) VLAN/VPN (SINGLE SWITCH)
+
+
+
+           PC 0          PC 01
+             \          /
+              \ switch /
+              /         \
+             /           \
+         PC 02           PC 03
+
+
+
+step 1 - click pc > desktop > Ip configuration > put ip 
+
+PC 0  -  192.168.1.1
+PC 1  -  192.168.2.1 
+PC 2  -  192.168.1.2 
+Pc 3  -  192.168.2.2 
+
+
+switch command:
+enable
+conf t
+
+vlan 10
+name red
+exit
+
+vlan 20
+name green
+exit
+
+interface fa0/1
+switchport mode access
+switchport access vlan 10
+exit
+
+interface fa0/2
+switchport mode access
+switchport access vlan 20
+exit
+
+interface fa0/3
+switchport mode access
+switchport access vlan 10
+exit
+
+interface fa0/4
+switchport mode access
+switchport access vlan 20
+exit
+
+end
+
+
+PC 0 to PC 2: ping 192.168.1.2
+pc 1 TO PC 3: ping 192.168.2.2
+
